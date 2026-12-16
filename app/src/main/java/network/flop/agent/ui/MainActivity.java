@@ -123,7 +123,8 @@ public final class MainActivity extends Activity {
 
     final android.content.ServiceConnection connection = new android.content.ServiceConnection() {
         @Override public void onServiceConnected(android.content.ComponentName name, android.os.IBinder service) {
-            svc = ((AgentService.LocalBinder) service).service();
+            // Robolectric's bindService shadow may deliver a null binder — guard the cast
+            if (service instanceof AgentService.LocalBinder) svc = ((AgentService.LocalBinder) service).service();
             runOnUiThread(() -> show(page));
         }
 

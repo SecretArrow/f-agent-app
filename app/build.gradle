@@ -53,6 +53,10 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
+    lint {
+        warning 'DefaultLocale'
+    }
+
     testOptions {
         unitTests {
             includeAndroidResources = true
