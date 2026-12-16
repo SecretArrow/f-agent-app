@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.FlopApp" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0E1116</item>
+        <item name="android:statusBarColor">#171C24</item>
+        <item name="android:navigationBarColor">#171C24</item>
+        <item name="android:colorAccent">#2962FF</item>
+        <item name="android:textColorPrimary">#E8EAED</item>
+    </style>
+</resources>
