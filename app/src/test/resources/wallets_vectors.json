@@ -1,0 +1,183 @@
+{
+  "derive": {
+    "null": {
+      "mnemonic": "bottom drive obey lake curtain smoke basket hold race lonely fit walk",
+      "derivation": null,
+      "miniSecret": "0xfac7959dbfe72f052e5a0c3c8d6530f202b02fd8f9f5ca3580ec8deb7797479e",
+      "srAddress": "5DfhGyQdFobKM8NsWvEeAKk5EQQgYe9AydgJ7rMB6E1EqRzV",
+      "srPublicKey": "0x46ebddef8cd9bb167dc30878d7113b7e168e6f0646beffd77d69d39bad76b47a",
+      "edAddress": "5DFJF7tY4bpbpcKPJcBTQaKuCDEPCpiz8TRjpmLeTtweqmXL",
+      "edPublicKey": "0x345071da55e5dccefaaa440339415ef9f2663338a38f7da0df21be5ab4e055ef",
+      "did": "did:key:z6MkhyUPfFQxFNDnT1bC5Xv9oxPMwnWZBH9tjSvB4vnwD9jk",
+      "didPrivateKey": "0xfac7959dbfe72f052e5a0c3c8d6530f202b02fd8f9f5ca3580ec8deb7797479e",
+      "chainCodeCheck": null
+    },
+    "idx50": {
+      "mnemonic": "bottom drive obey lake curtain smoke basket hold race lonely fit walk",
+      "derivation": 50,
+      "miniSecret": "0xfac7959dbfe72f052e5a0c3c8d6530f202b02fd8f9f5ca3580ec8deb7797479e",
+      "srAddress": "5HnKQcvamSXCeKUoDWak3LFmBzVVT9TWDHeu27Mp4Ee9xr95",
+      "srPublicKey": "0xfce9e75f3e26f0dd25d83abd0e44cca754b102a0f1e1c3a5025a1be8c9b9b818",
+      "edAddress": "5F6fq3UmkrmCHjc16tR1HC7KA3tLZTi5ZETLp2vPjn8MFx5z",
+      "edPublicKey": "0x86345d3ef0dc21e24e742ee8e23a22ba96b76919c513bc97abaabef9fc29de63",
+      "did": "did:key:z6MkoV8zGVV27JRDuph23wCzvmjSFy7dZXNQPpfL2awB4Chp",
+      "didPrivateKey": "0xf780f13473c024dd80c0a350aa4d3890dadb6135d690500bcb74379408624c84",
+      "chainCodeCheck": "0x3200000000000000000000000000000000000000000000000000000000000000"
+    },
+    "idx0": {
+      "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+      "derivation": 0,
+      "miniSecret": "0x6fa2796b0071cac425d8a7851038318c2c37dcebfe4bae73197ce93e75909bd2",
+      "srAddress": "5CvhjCE39q2sssVMBbem4JQSNVyrEgPWbdjL5HADtaJbgm6C",
+      "srPublicKey": "0x2621d61eb7dc578366e21f197a343b49dfeb4c0aade440c014f67ead72ce642c",
+      "edAddress": "5E5VM1Qbn51qgEQJNQQ2XTCcd54U4N3d988abN3zKxJaqq2s",
+      "edPublicKey": "0x5911985f04152e64641cd5e21600597bb3cd02794dbe98de5e57af7d6448b0ab",
+      "did": "did:key:z6MkkSwtgV4EmFxLwWHRNYkesav2LQZdsmtRcWwFDRsFTwgE",
+      "didPrivateKey": "0x629537675735ea30c17cb1ad79e7acce24e0a48b28c86eb0ce0cbf5da09e0fd5",
+      "chainCodeCheck": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "idx123456": {
+      "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+      "derivation": 123456,
+      "miniSecret": "0x6fa2796b0071cac425d8a7851038318c2c37dcebfe4bae73197ce93e75909bd2",
+      "srAddress": "5CYCUBTyCq8xYRsLJGC5fv78xxqJMk2seKxbYhSpCGoZwhjh",
+      "srPublicKey": "0x14f7f186217a25cf00fc8fc1fc92a5c2b276a4fb5dfc079a3521aca2f32f231d",
+      "edAddress": "5GWEZabmkcdWp7hMzK5QUADPPtbndtnBSMCFGwq77MvGxp79",
+      "edPublicKey": "0xc4696eb21652d1d380d99bc015978396712e779cad992ed7e9fa22b8a4d42e8c",
+      "did": "did:key:z6MksfyCWLomBURB9L9Geoo71R8MF6pEFatks9MzQXBWbnNP",
+      "didPrivateKey": "0x49118235bbdb956ae085a7881e68fcc753122494dbd28c631b10f69658117b41",
+      "chainCodeCheck": "0x40e2010000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "gcm": {
+    "v2HexPassword": {
+      "password": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "key": "0x9c9392258cc43d2a7d0b98fa201ba51e5e83553e4eb7e0171c0fbfdfdc49590d",
+      "plain": "bottom drive obey lake curtain smoke basket hold race lonely fit walk",
+      "cipher": "enc:v2:sc9geqM41HCfi8V5.4skagjMwJnFREkJYVVuEew==.C02O7owexUza/58a42SmMPRHNJ0U7+I/CMmylE5MOzZD8n3r3a7egEIfiWt0OhdJ12Mew9A9lpSkkF9Z9HUrpnwJzHd9"
+    },
+    "v2TextPassword": {
+      "password": "not-hex-password-漢字-pass",
+      "key": "0x4e5707f740fbb805a07accf3282594ffabc1b55f66d7b6321a56d14dbb272bf9",
+      "plain": "did-secret",
+      "cipher": "enc:v2:uTYvIQQGskJ47m4c.JQVCB33G9XVb2QpNsQ5Tzw==.kUd6DB/Q0bXlQw=="
+    }
+  },
+  "v1": {
+    "masterKeyHex": "7f3a91c4bd8e2f6a05d1c3b9e47a08f2d5c6b7a89310fe24dc6b83a519e7f04c",
+    "plain": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+    "cipher": "enc:v1:kTY7gZTvHkSsYRL8.HfIIFsqSBOKFGsbMOhTHPQ==.AfFXgIVqwoKvBMuiQVKJcbmq5T5Gp97qs5KHuONZB2scS21NlYae9ANPxBnlpgA5qeiTqXaOxHufe21KNRZkJKwzuCc6kwln5hkM"
+  },
+  "walletsJson": {
+    "entries": [
+      {
+        "id": 1,
+        "mnemonic": "enc:v2:UGbF5g8XddmzUxMK.rxIsQ4+izGMYIkRcN37x8g==.UGs3uN9ZGGZQM938oegv5ep23J4q6c+DkteWL30xQSPkkBpHpmRtJGJYVC4lKxjtRxgG8ofmfVHvxMviuRxPSWjNymz0",
+        "derivation": null,
+        "address": "5DfhGyQdFobKM8NsWvEeAKk5EQQgYe9AydgJ7rMB6E1EqRzV",
+        "createdAt": "2026-11-26T20:59:28.920Z",
+        "userAgent": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 flop-test",
+        "faucetStatus": "failed",
+        "faucetTxHash": null,
+        "faucetHttp": null,
+        "faucetReason": "limits_unreachable",
+        "faucetAttempts": 3,
+        "faucetRequests": 1,
+        "faucetLastAt": "2026-12-13T15:06:05.315Z",
+        "did": "did:key:z6MkhyUPfFQxFNDnT1bC5Xv9oxPMwnWZBH9tjSvB4vnwD9jk",
+        "didPublicKey": "0x345071da55e5dccefaaa440339415ef9f2663338a38f7da0df21be5ab4e055ef",
+        "didAddress": "5DFJF7tY4bpbpcKPJcBTQaKuCDEPCpiz8TRjpmLeTtweqmXL",
+        "didCreatedAt": "2026-11-29T10:48:33.771Z",
+        "didPrivateKey": "enc:v2:uMj+G0Li33eXpKYJ.H/8cuVIpKjLrNm/QshIzjA==.9TGr8xk0P+Bo+c/zJKNv86tP4w185+U9s7OPrIF6PkS2ii2C8zM3R1wM9lv54OANhwX1ynPKe8Evu7M0K3BLgbPh",
+        "keystorePassword": "78ab37ad65013c7185f9aee0fe26b5c1fe7c2686ef8bcffea5c1f3b1771d6eb9"
+      },
+      {
+        "id": 2,
+        "mnemonic": "enc:v2:t6RS3xBpkKoxmbpt.o7Z0pkm85Jouzl3shBiYsQ==.98YbemmeBKJu+P3ZVHvnUjQwIpv0rxp+bZkdd+4SXbXGEWgqAIOuu5ETmpM37lQVsr6rggB+LTo5pxM268iKle2qVIcI",
+        "derivation": 50,
+        "address": "5HnKQcvamSXCeKUoDWak3LFmBzVVT9TWDHeu27Mp4Ee9xr95",
+        "createdAt": "2026-11-26T20:59:29.100Z",
+        "faucetStatus": "success",
+        "faucetTxHash": "0xabababababababababababababababababababababababababababababababab",
+        "faucetHttp": 200,
+        "faucetReason": null,
+        "faucetAttempts": 1,
+        "faucetRequests": 2,
+        "faucetLastAt": "2026-12-14T08:00:00.000Z",
+        "did": "did:key:z6MkoV8zGVV27JRDuph23wCzvmjSFy7dZXNQPpfL2awB4Chp",
+        "didPublicKey": "0x86345d3ef0dc21e24e742ee8e23a22ba96b76919c513bc97abaabef9fc29de63",
+        "didAddress": "5F6fq3UmkrmCHjc16tR1HC7KA3tLZTi5ZETLp2vPjn8MFx5z",
+        "didCreatedAt": "2026-11-29T10:48:33.804Z",
+        "didPrivateKey": "enc:v2:x5JUt3QqIgNMRZWj.2g9vat9S5KRfAwjQxMC2IA==.sNZ/0K1Dd4XfjrON7KyfdveerWqY903d8mz7ktwGK+wMEo/+Rh50eI5xUYcRg+dPNy34xZP5FiMOwY6CQSH+KoXr",
+        "keystorePassword": "a37321a1f05b27669c446f6d9754979c84786484a4b539bc9de49c0ae2515071"
+      },
+      {
+        "id": 3,
+        "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+        "derivation": 0,
+        "address": "5CvhjCE39q2sssVMBbem4JQSNVyrEgPWbdjL5HADtaJbgm6C",
+        "createdAt": "2026-11-27T10:00:00.000Z",
+        "keystorePassword": "3194905fa46878c4d34081a9fc1b6c3d4ad819bf95aa632329777e787db2ac91",
+        "did": "did:key:z6MkkSwtgV4EmFxLwWHRNYkesav2LQZdsmtRcWwFDRsFTwgE",
+        "didPublicKey": "0x5911985f04152e64641cd5e21600597bb3cd02794dbe98de5e57af7d6448b0ab",
+        "didAddress": "5E5VM1Qbn51qgEQJNQQ2XTCcd54U4N3d988abN3zKxJaqq2s",
+        "didPrivateKey": "0x629537675735ea30c17cb1ad79e7acce24e0a48b28c86eb0ce0cbf5da09e0fd5"
+      },
+      {
+        "id": 4,
+        "mnemonic": "enc:v1:kTY7gZTvHkSsYRL8.HfIIFsqSBOKFGsbMOhTHPQ==.AfFXgIVqwoKvBMuiQVKJcbmq5T5Gp97qs5KHuONZB2scS21NlYae9ANPxBnlpgA5qeiTqXaOxHufe21KNRZkJKwzuCc6kwln5hkM",
+        "derivation": 123456,
+        "address": "5CYCUBTyCq8xYRsLJGC5fv78xxqJMk2seKxbYhSpCGoZwhjh",
+        "createdAt": "2026-11-28T10:00:00.000Z",
+        "keystorePassword": "enc:v1:M89E6G01rl7w0orY.pgJGIRcd6fH8UkYyy7PFAQ==.M7UX4swuLLpZNmkv2MR5nbVS1O6uUFTS3uN71VEnaIhBrKm0D6xahbVb1v1jaGRMvOEXlLhCDBt1xqFWI3+gAg==",
+        "did": "did:key:z6MksfyCWLomBURB9L9Geoo71R8MF6pEFatks9MzQXBWbnNP",
+        "didPublicKey": "0xc4696eb21652d1d380d99bc015978396712e779cad992ed7e9fa22b8a4d42e8c",
+        "didAddress": "5GWEZabmkcdWp7hMzK5QUADPPtbndtnBSMCFGwq77MvGxp79",
+        "didPrivateKey": "enc:v1:dL+Tw03XsFRAbyrT.zhtiZf427ab4v4nOyYCpSA==.kHeyF3/eLXyG2fILNTfOCIOAFvW04XjSUeHUi6MLtJz5C4Nb8M6xNEmIvLbMCNr+ac6nFk9a6TqEe50oMvsOorGP"
+      }
+    ],
+    "v1MasterKeyHex": "7f3a91c4bd8e2f6a05d1c3b9e47a08f2d5c6b7a89310fe24dc6b83a519e7f04c",
+    "expected": [
+      {
+        "id": 1,
+        "mnemonic": "bottom drive obey lake curtain smoke basket hold race lonely fit walk",
+        "derivation": null,
+        "address": "5DfhGyQdFobKM8NsWvEeAKk5EQQgYe9AydgJ7rMB6E1EqRzV",
+        "did": "did:key:z6MkhyUPfFQxFNDnT1bC5Xv9oxPMwnWZBH9tjSvB4vnwD9jk",
+        "didPublicKey": "0x345071da55e5dccefaaa440339415ef9f2663338a38f7da0df21be5ab4e055ef",
+        "didAddress": "5DFJF7tY4bpbpcKPJcBTQaKuCDEPCpiz8TRjpmLeTtweqmXL",
+        "didPrivateKey": "0xfac7959dbfe72f052e5a0c3c8d6530f202b02fd8f9f5ca3580ec8deb7797479e"
+      },
+      {
+        "id": 2,
+        "mnemonic": "bottom drive obey lake curtain smoke basket hold race lonely fit walk",
+        "derivation": 50,
+        "address": "5HnKQcvamSXCeKUoDWak3LFmBzVVT9TWDHeu27Mp4Ee9xr95",
+        "did": "did:key:z6MkoV8zGVV27JRDuph23wCzvmjSFy7dZXNQPpfL2awB4Chp",
+        "didPublicKey": "0x86345d3ef0dc21e24e742ee8e23a22ba96b76919c513bc97abaabef9fc29de63",
+        "didAddress": "5F6fq3UmkrmCHjc16tR1HC7KA3tLZTi5ZETLp2vPjn8MFx5z",
+        "didPrivateKey": "0xf780f13473c024dd80c0a350aa4d3890dadb6135d690500bcb74379408624c84"
+      },
+      {
+        "id": 3,
+        "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+        "derivation": 0,
+        "address": "5CvhjCE39q2sssVMBbem4JQSNVyrEgPWbdjL5HADtaJbgm6C",
+        "did": "did:key:z6MkkSwtgV4EmFxLwWHRNYkesav2LQZdsmtRcWwFDRsFTwgE",
+        "didPublicKey": "0x5911985f04152e64641cd5e21600597bb3cd02794dbe98de5e57af7d6448b0ab",
+        "didAddress": "5E5VM1Qbn51qgEQJNQQ2XTCcd54U4N3d988abN3zKxJaqq2s",
+        "didPrivateKey": "0x629537675735ea30c17cb1ad79e7acce24e0a48b28c86eb0ce0cbf5da09e0fd5"
+      },
+      {
+        "id": 4,
+        "mnemonic": "legal winner thank year wave sausage worth useful legal winner thank yellow",
+        "derivation": 123456,
+        "address": "5CYCUBTyCq8xYRsLJGC5fv78xxqJMk2seKxbYhSpCGoZwhjh",
+        "did": "did:key:z6MksfyCWLomBURB9L9Geoo71R8MF6pEFatks9MzQXBWbnNP",
+        "didPublicKey": "0xc4696eb21652d1d380d99bc015978396712e779cad992ed7e9fa22b8a4d42e8c",
+        "didAddress": "5GWEZabmkcdWp7hMzK5QUADPPtbndtnBSMCFGwq77MvGxp79",
+        "didPrivateKey": "0x49118235bbdb956ae085a7881e68fcc753122494dbd28c631b10f69658117b41"
+      }
+    ]
+  }
+}

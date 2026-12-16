@@ -1,4 +1,7 @@
-plugins { id 'com.android.application' }
+plugins {
+    id 'com.android.application'
+    id 'com.diffplug.spotless' version '6.25.0'
+}
 
 android {
     namespace 'network.flop.agent'
@@ -8,8 +11,9 @@ android {
         applicationId "network.flop.agent"
         minSdk 26
         targetSdk 35
-        versionCode 1
-        versionName "1.0.0"
+        // CI passes -PciVersionCode/-PciVersionName; local defaults stay stable
+        versionCode((project.findProperty('ciVersionCode') ?: '1').toString().toInteger())
+        versionName((project.findProperty('ciVersionName') ?: '1.0.0').toString())
         vectorDrawables.useSupportLibrary = true
     }
 
@@ -48,6 +52,23 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+// CI "auto-fix": spotlessApply formats every Java file and commits the diff
+spotless {
+    java {
+        target 'src/main/java/**/*.java', 'src/test/java/**/*.java'
+        googleJavaFormat('1.18.1')
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }
 
 dependencies {
@@ -58,4 +79,10 @@ dependencies {
     implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
     implementation 'cafe.cryptography:curve25519-elisabeth:0.1.0'
     implementation 'com.lambdaworks:scrypt:1.4.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'org.robolectric:robolectric:4.13'
+    testImplementation 'androidx.test:core:1.6.1'
+    testImplementation 'androidx.test.ext:junit:1.2.1'
 }

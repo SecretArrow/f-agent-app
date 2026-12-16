@@ -22,11 +22,12 @@ public final class VectorTest {
     static void check(String name, Object expected, Object actual) {
         boolean ok = String.valueOf(expected).equals(String.valueOf(actual));
         System.out.println((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "  expected=" + expected + " actual=" + actual));
-        if (ok) pass++; else fail++;
+        if (ok) pass++;
+        else throw new AssertionError("vector failed: " + name + "  expected=" + expected + " actual=" + actual);
     }
 
     public static void main(String[] args) throws Exception {
-        String vectors = new String(Files.readAllBytes(Paths.get("/tmp/flop_vectors.json")), StandardCharsets.UTF_8);
+        String vectors = TestSupport.readResource("flop_vectors.json");
         JSONObject v = new JSONObject(vectors);
 
         // 1. sr25519 keypair from seed
@@ -48,9 +49,7 @@ public final class VectorTest {
 
         // 3. mnemonic → mini secret
         JSONObject mn = v.getJSONObject("srMnemonic");
-        // wordlist load: read asset file directly
-        network.flop.agent.crypto.Mnemonic.load(new InputStreamReader(new FileInputStream(
-                "/home/z/my-project/f-agent-app/app/src/main/assets/bip39_english.txt"), StandardCharsets.UTF_8));
+        TestSupport.loadWordlist();
         byte[] mini = network.flop.agent.crypto.Mnemonic.toSeed(mn.getString("mnemonic"), "");
         check("mnemonic.miniSecret", mn.getString("miniSecret"), Hex.toHex0x(mini));
         KeyPair kp2 = Sr25519.fromSeed(mini);
@@ -87,8 +86,7 @@ public final class VectorTest {
             check("keystore.wrongpass", "throw", "throw");
         }
 
-        System.out.println("\n" + pass + " passed, " + fail + " failed");
-        if (fail > 0) System.exit(1);
+        System.out.println("\n" + pass + " checks passed");
     }
 
     static class Pair {

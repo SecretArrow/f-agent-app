@@ -23,11 +23,12 @@ public final class ChainVectorTest {
     static void check(String name, Object expected, Object actual) {
         boolean ok = String.valueOf(expected).equals(String.valueOf(actual));
         System.out.println((ok ? "PASS " : "FAIL ") + name + (ok ? "" : "\n   expected=" + expected + "\n   actual  =" + actual));
-        if (ok) pass++; else fail++;
+        if (ok) pass++;
+        else throw new AssertionError("vector failed: " + name + "  expected=" + expected + "  actual=" + actual);
     }
 
     public static void main(String[] args) throws Exception {
-        JSONObject v = new JSONObject(new String(Files.readAllBytes(Paths.get("/tmp/flop_vectors.json"))));
+        JSONObject v = new JSONObject(TestSupport.readResource("flop_vectors.json"));
 
         // ---- storage keys (twox128 + blake2_128Concat) ----
         JSONObject keys = v.getJSONObject("sampleKeys");
@@ -134,8 +135,7 @@ public final class ChainVectorTest {
         // ---- events scan sanity: ChannelOpened pattern in a synthetic blob ----
         ScaleWriterTest.wEvents();
 
-        System.out.println("\n" + pass + " passed, " + fail + " failed");
-        if (fail > 0) System.exit(1);
+        System.out.println("\n" + pass + " checks passed");
     }
 
     static class SS58Test {
