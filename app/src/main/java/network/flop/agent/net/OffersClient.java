@@ -287,7 +287,11 @@ return timeoutFallback(Http.get(url == null ? DEFAULT_TRACKER_URL : url).thenApp
             });
 
     static <T> CompletableFuture<T> timeoutFallback(CompletableFuture<T> f, T fallback, long ms) {
-        CompletableFuture<T> out = f.copy();
+        CompletableFuture<T> out = new CompletableFuture<>();
+        f.whenComplete((v, e) -> {
+            if (e != null) out.completeExceptionally(e);
+            else out.complete(v);
+        });
         TIMEOUT_SCHED.schedule(() -> out.complete(fallback), ms, java.util.concurrent.TimeUnit.MILLISECONDS);
         return out;
     }
