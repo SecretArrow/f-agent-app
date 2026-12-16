@@ -76,7 +76,11 @@ public final class Http {
     }
 
     public static JSONObject parseJson(String s) {
-        return new JSONObject(s.trim());
+        try {
+            return new JSONObject(s.trim());
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException("bad json payload", e);
+        }
     }
 
     /** Extract the JSON object inside a possibly noisy text (CLI-style). */

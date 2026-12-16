@@ -290,9 +290,9 @@ public final class MinerSessionClient {
                 if (f.optInt("sequence", -1) != expect)
                     throw new IllegalStateException("chunk sequence mismatch: expected " + expect);
                 expect++;
-                parts.add(Hex.decode(f.getString("data")));
+                parts.add(Hex.decode(Json.str(f, "data")));
             } else if ("terminal".equals(type)) {
-                terminal = decodeReceipt(f.getJSONObject("receipt"));
+                terminal = decodeReceipt(Json.obj(f, "receipt"));
             }
         }
         if (terminal == null) throw new IllegalStateException("missing terminal receipt");
@@ -322,14 +322,14 @@ public final class MinerSessionClient {
         t.latencyMs = new BigInteger(w.optString("latencyMs", "0"));
         t.enclaveSig = Hex.decode(w.optString("enclaveSig", "0x"));
         t.runningRoot = Hex.decode(w.optString("runningRoot", "0x"));
-        if (w.has("decodePolicyHash")) t.decodePolicyHash = Hex.decode(w.getString("decodePolicyHash"));
-        if (w.has("hIds")) t.hIds = Hex.decode(w.getString("hIds"));
-        if (w.has("toplocCommitmentHash")) t.toplocCommitmentHash = Hex.decode(w.getString("toplocCommitmentHash"));
-        if (w.has("promptTokens")) t.promptTokens = new BigInteger(w.getString("promptTokens"));
-        if (w.has("completionTokens")) t.completionTokens = new BigInteger(w.getString("completionTokens"));
-        if (w.has("finishReason")) t.finishReason = w.getString("finishReason");
+        if (w.has("decodePolicyHash")) t.decodePolicyHash = Hex.decode(Json.str(w, "decodePolicyHash"));
+        if (w.has("hIds")) t.hIds = Hex.decode(Json.str(w, "hIds"));
+        if (w.has("toplocCommitmentHash")) t.toplocCommitmentHash = Hex.decode(Json.str(w, "toplocCommitmentHash"));
+        if (w.has("promptTokens")) t.promptTokens = new BigInteger(Json.str(w, "promptTokens"));
+        if (w.has("completionTokens")) t.completionTokens = new BigInteger(Json.str(w, "completionTokens"));
+        if (w.has("finishReason")) t.finishReason = Json.str(w, "finishReason");
         if (w.has("modelIdentity")) {
-            JSONObject mi = w.getJSONObject("modelIdentity");
+            JSONObject mi = Json.obj(w, "modelIdentity");
             Transcript.ModelIdentity ident = new Transcript.ModelIdentity();
             ident.requestedSlug = mi.optString("requestedSlug", null);
             ident.registryModel = mi.optString("registryModel", null);

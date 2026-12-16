@@ -47,13 +47,22 @@ public final class FaucetClient {
             if (!r.ok()) throw new IllegalStateException("faucet /chain → HTTP " + r.code);
             JSONObject j = Http.parseJson(r.body);
             ChainInfo c = new ChainInfo();
-            c.network = j.getString("network");
-            c.genesisHash = j.getString("genesisHash");
+            c.network = Json.str(j, "network");
+            c.genesisHash = Json.str(j, "genesisHash");
             c.asyncClaims = j.optBoolean("asyncClaims", false);
             if (!"testnet".equals(c.network) || !c.genesisHash.toLowerCase().equals(D10_GENESIS))
                 throw new IllegalStateException("expected a Testnet faucet bound to the D10 genesis");
             return c;
         });
+    }
+
+    /** epoch ms from a next_free_at value that may be ISO-8601 or epoch-millis text; 0 when unparseable. */
+    public static long nextFreeMs(String s) {
+        try {
+            return s.contains("T") ? java.time.Instant.parse(s).toEpochMilli() : Long.parseLong(s);
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     public static class Limits {
@@ -184,11 +193,11 @@ public final class FaucetClient {
         }
         JSONObject j = Http.tryParseJson(r.body);
         if (j != null) {
-            if (j.has("error")) message = j.getString("error");
+            if (j.has("error")) message = Json.str(j, "error");
             c.reason = j.optString("reason", null);
             c.action = j.optString("action", null);
-            if (j.has("retry_after_seconds")) c.retryAfterSeconds = j.getLong("retry_after_seconds");
-            if (j.has("retryAfterSeconds")) c.retryAfterSeconds = j.getLong("retryAfterSeconds");
+            if (j.has("retry_after_seconds")) c.retryAfterSeconds = Json.lng(j, "retry_after_seconds");
+            if (j.has("retryAfterSeconds")) c.retryAfterSeconds = Json.lng(j, "retryAfterSeconds");
             JSONObject details = j.optJSONObject("details");
             if (details != null) {
                 c.nextFreeAt = details.optString("nextFreeAt", null);

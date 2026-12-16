@@ -56,7 +56,7 @@ public final class ChainApi {
     // ---------- reads ----------
 
     public CompletableFuture<Long> head() {
-        return rpc.request("chain_getHeader", null).thenApply(h -> (long) ((JSONObject) h).getLong("number"));
+        return rpc.request("chain_getHeader", null).thenApply(h -> jsonLong(h, "number"));
     }
 
     public CompletableFuture<String> finalizedHash() {
@@ -65,11 +65,28 @@ public final class ChainApi {
 
     public CompletableFuture<Long> blockNumber(String hash) {
         return rpc.request("chain_getHeader", new Object[]{hash})
-                .thenApply(h -> (long) ((JSONObject) h).getLong("number"));
+                .thenApply(h -> jsonLong(h, "number"));
     }
 
     public CompletableFuture<String> blockHash(long block) {
         return rpc.request("chain_getBlockHash", new Object[]{block}).thenApply(Object::toString);
+    }
+
+    /** org.json getters throw checked JSONException on Android — keep lambdas clean via these bridges. */
+    private static long jsonLong(Object o, String key) {
+        try {
+            return ((JSONObject) o).getLong(key);
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException("bad rpc payload: " + key, e);
+        }
+    }
+
+    private static String jsonStr(JSONArray a, int i) {
+        try {
+            return a.getString(i);
+        } catch (org.json.JSONException e) {
+            throw new IllegalStateException("bad rpc payload", e);
+        }
     }
 
     private CompletableFuture<byte[]> storage(byte[] key, String at) {
@@ -165,7 +182,7 @@ public final class ChainApi {
                             List<CompletableFuture<AssetHold>> holds = new ArrayList<>();
                             byte[] acctTail = StorageKeys.blake2Concat(account);
                             for (int i = 0; i < keys.length(); i++) {
-                                byte[] key = Hex.decode(keys.getString(i));
+                                byte[] key = Hex.decode(jsonStr(keys, i));
                                 if (!endsWith(key, acctTail)) continue;
                                 // key = prefix(32) ++ blake2(assetId 16)++assetId(16) ++ blake2(acct)+acct
                                 byte[] idLe = Arrays.copyOfRange(key, 32 + 16 + 16, 32 + 16 + 16 + 16);

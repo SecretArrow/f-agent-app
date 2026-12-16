@@ -339,6 +339,17 @@ public final class MainActivity extends Activity {
         }
     }
 
+    /** Run a blocking manual action (java.util.concurrent.Future) off the UI thread and report inline. */
+    void asyncStatus(String what, java.util.concurrent.Callable<String> task) {
+        new Thread(() -> {
+            try {
+                status(task.call());
+            } catch (Exception e) {
+                statusErr(what + " failed: " + (e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()));
+            }
+        }, "flop-async-status").start();
+    }
+
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode != 100) return;
@@ -403,7 +414,7 @@ public final class MainActivity extends Activity {
         ctl.addView(main);
         Button claim = button(null, "Claim faucet", 0xFF00897B, v -> {
             if (loop != null && loop.chain != null)
-                loop.manualClaim().thenAccept(this::status);
+                asyncStatus("Faucet claim", () -> loop.manualClaim().get());
             else statusErr("Agent not running");
         });
         claim.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
@@ -450,7 +461,8 @@ public final class MainActivity extends Activity {
         LinearLayout rqBtns = new LinearLayout(this);
         rqBtns.setOrientation(LinearLayout.HORIZONTAL);
         Button doRecover = button(null, "Recover channel", 0xFF455A64, v -> {
-            if (loop != null && loop.signer != null) loop.manualRefund(rid.getText().toString().trim()).thenAccept(this::status);
+            if (loop != null && loop.signer != null)
+                asyncStatus("Refund", () -> loop.manualRefund(rid.getText().toString().trim()).get());
             else statusErr("Agent not running");
         });
         doRecover.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1f));
@@ -478,7 +490,8 @@ public final class MainActivity extends Activity {
         tr.addView(keep);
         tr.addView(button(null, "Send (keepAlive)", ACCENT, v -> {
             if (loop != null && loop.signer != null && to.length() > 0)
-                loop.transfer(to.getText().toString().trim(), Double.parseDouble(keep.getText().toString().trim())).thenAccept(this::status);
+                asyncStatus("Transfer", () -> loop.transfer(to.getText().toString().trim(),
+                        Double.parseDouble(keep.getText().toString().trim())).get());
             else statusErr("Agent not running");
         }));
         c.addView(tr);

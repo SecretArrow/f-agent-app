@@ -415,11 +415,11 @@ public final class AgentLoop {
 
             // rank: proven first (best rate), tracker-good, never-failed, model rank, feed/free
             cands.sort(Comparator
-                    .comparing((Cand c) -> c.x != null && c.x.proven() ? 0 : 1)
-                    .thenComparing(c -> c.x != null && c.x.proven() ? -c.x.rate() : 0.5)
-                    .thenComparing(c -> c.t != null && c.t.settled1h > 0 && c.t.rate24h >= cfg.trackMinRate ? 0 : 1)
-                    .thenComparing(c -> c.x != null && c.x.fail > 0 ? 1 : 0)
-                    .thenComparing(c -> models.isEmpty() ? 0 : models.indexOf(c.o.model.toLowerCase())));
+                    .comparingInt((Cand c) -> c.x != null && c.x.proven() ? 0 : 1)
+                    .thenComparingDouble(c -> c.x != null && c.x.proven() ? -c.x.rate() : 0.5)
+                    .thenComparingInt(c -> c.t != null && c.t.settled1h > 0 && c.t.rate24h >= cfg.trackMinRate ? 0 : 1)
+                    .thenComparingInt(c -> c.x != null && c.x.fail > 0 ? 1 : 0)
+                    .thenComparingInt(c -> models.isEmpty() ? 0 : models.indexOf(c.o.model.toLowerCase())));
 
             // check the endpoint answers before locking any escrow
             for (Cand c : cands.subList(0, Math.min(8, cands.size()))) {
@@ -691,7 +691,8 @@ public final class AgentLoop {
                     logEvery("faucet-busy", 600, "faucet busy — retry in " + (wait) + " s");
                 } else if ("daily_cap".equals(r.reason) || "agent_daily_cap".equals(r.reason)) {
                     long waitMs = 3600_000;
-                    if (r.nextFreeAt != null) waitMs = Math.max(60_000, r.nextFreeAt - now + 120_000);
+                    if (r.nextFreeAt != null)
+                        waitMs = Math.max(60_000, FaucetClient.nextFreeMs(r.nextFreeAt) - now + 120_000);
                     faucetRetryAt = now + waitMs;
                     log(String.format(Locale.US, "faucet cap: %s — next try in %d min", r.reason, waitMs / 60000));
                 } else if (msg.contains("spend missing") || msg.toLowerCase().contains("insufficient approved")) {

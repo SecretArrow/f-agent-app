@@ -197,7 +197,7 @@ public final class WalletsJson {
         return o.isNull(key) ? null : o.optString(key, null);
     }
 
-    static Integer optInteger(JSONObject o, String key) {
+    static Integer optInteger(JSONObject o, String key) throws org.json.JSONException {
         return o.isNull(key) ? null : o.getInt(key);
     }
 
