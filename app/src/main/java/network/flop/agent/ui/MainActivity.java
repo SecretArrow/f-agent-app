@@ -795,7 +795,7 @@ public final class MainActivity extends Activity {
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView id = text("#" + e.id + (isActive ? " · ACTIVE" : ""), isActive ? ACCENT : TXT, 13);
-        id.setTypeface(Typeface.DEFAULT_BOLD, 0);
+        id.setTypeface(Typeface.DEFAULT_BOLD, Typeface.NORMAL);
         top.addView(id, new LinearLayout.LayoutParams(0, -2, 1f));
         TextView faucet = text((e.faucetStatus == null ? "no faucet data" : "faucet " + e.faucetStatus), dotColor, 11);
         top.addView(faucet);

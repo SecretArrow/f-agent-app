@@ -242,7 +242,7 @@ public final class OffersClient {
     public static CompletableFuture<Map<String, TrackerEntry>> tracker(String url) {
         if (System.currentTimeMillis() - trackerFetchedAt < 300_000)
             return CompletableFuture.completedFuture(trackerMap);
-        return Http.get(url == null ? DEFAULT_TRACKER_URL : url).thenApply(r -> {
+return timeoutFallback(Http.get(url == null ? DEFAULT_TRACKER_URL : url).thenApply(r -> {
             Map<String, TrackerEntry> map = new HashMap<>();
             if (!r.ok()) return map;
             JSONObject j = Http.parseJson(r.body);
@@ -269,7 +269,7 @@ public final class OffersClient {
             trackerFetchedAt = System.currentTimeMillis();
             trackerMap = map;
             return map;
-        }).completeOnTimeout(new HashMap<>(), 20, TimeUnit.SECONDS);
+        }), new HashMap<>(), 20_000);
     }
 
     /** Is the miner's HTTPS session endpoint answering at all? (Any HTTP reply counts.) */
@@ -277,4 +277,19 @@ public final class OffersClient {
         if (url == null) return CompletableFuture.completedFuture(false);
         return Http.get(url).thenApply(r -> true).exceptionally(e -> false);
     }
+
+    /** completeOnTimeout is API 31+ — emulate it with a daemon scheduler (minSdk 26). */
+    private static final java.util.concurrent.ScheduledExecutorService TIMEOUT_SCHED =
+            java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
+                Thread t = new Thread(r, "flop-timeout");
+                t.setDaemon(true);
+                return t;
+            });
+
+    static <T> CompletableFuture<T> timeoutFallback(CompletableFuture<T> f, T fallback, long ms) {
+        CompletableFuture<T> out = f.copy();
+        TIMEOUT_SCHED.schedule(() -> out.complete(fallback), ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+        return out;
+    }
+
 }

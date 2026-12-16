@@ -156,7 +156,7 @@ public final class AgentService extends Service implements AgentLoop.Events {
             startForeground(NOTIF_ID, n);
         } catch (Exception ignore) {
         }
-        Intent ui = new Intent("network.flop.agent.UI_UPDATE");
+        Intent ui = new Intent("network.flop.agent.UI_UPDATE").setPackage(getPackageName());
         sendBroadcast(ui);
     }
 }

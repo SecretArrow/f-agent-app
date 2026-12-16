@@ -73,7 +73,7 @@ public final class ScaleReader {
         throw new IllegalArgumentException("bad option discriminant " + b);
     }
 
-    public int vecLen() { return compact().intValueExact(); }
+    public int vecLen() { return compact().intValue(); }
 
     /** Decode a `Vec<T>` header and return the count (caller iterates `count` items). */
     public int vecHeader() { return vecLen(); }
