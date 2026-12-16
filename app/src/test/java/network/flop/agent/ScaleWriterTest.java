@@ -16,7 +16,7 @@ public final class ScaleWriterTest {
         for (int i = 0; i < 32; i++) miner[i] = (byte) (0xA0 + i);
         // phase (ApplyExtrinsic) + compact count 1 + ChannelOpened(id, miner, escrow)
         ScaleWriter w = new ScaleWriter();
-        w.u8(0).u8(1);
+        w.u8(0).compact(java.math.BigInteger.ONE); // phase + compact event count 1
         w.bytes(channelId).bytes(miner).u128(BigInteger.valueOf(3500000000000000000L));
         byte[] blob = w.toBytes();
 

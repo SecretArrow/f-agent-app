@@ -120,7 +120,7 @@ public final class WalletsVectorsTest {
     @Test
     public void v1MasterKeyParsing() throws Exception {
         assertNull(WalletsCrypto.v1MasterKey(null));
-        assertEquals(32, WalletsCrypto.v1MasterKey("ab".repeat(16)).length);
+        assertEquals(32, WalletsCrypto.v1MasterKey("ab".repeat(32)).length);
         assertEquals(32, WalletsCrypto.v1MasterKey(Base64.getEncoder().encodeToString(new byte[32])).length);
         try {
             WalletsCrypto.v1MasterKey("not-a-key");
