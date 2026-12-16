@@ -414,12 +414,13 @@ public final class AgentLoop {
             }
 
             // rank: proven first (best rate), tracker-good, never-failed, model rank, feed/free
-            cands.sort(Comparator
+            Comparator<Cand> rank = Comparator
                     .comparingInt((Cand c) -> c.x != null && c.x.proven() ? 0 : 1)
-                    .thenComparingDouble(c -> c.x != null && c.x.proven() ? -c.x.rate() : 0.5)
-                    .thenComparingInt(c -> c.t != null && c.t.settled1h > 0 && c.t.rate24h >= cfg.trackMinRate ? 0 : 1)
-                    .thenComparingInt(c -> c.x != null && c.x.fail > 0 ? 1 : 0)
-                    .thenComparingInt(c -> models.isEmpty() ? 0 : models.indexOf(c.o.model.toLowerCase())));
+                    .thenComparingDouble((Cand c) -> c.x != null && c.x.proven() ? -c.x.rate() : 0.5)
+                    .thenComparingInt((Cand c) -> c.t != null && c.t.settled1h > 0 && c.t.rate24h >= cfg.trackMinRate ? 0 : 1)
+                    .thenComparingInt((Cand c) -> c.x != null && c.x.fail > 0 ? 1 : 0)
+                    .thenComparingInt((Cand c) -> models.isEmpty() ? 0 : models.indexOf(c.o.model.toLowerCase()));
+            cands.sort(rank);
 
             // check the endpoint answers before locking any escrow
             for (Cand c : cands.subList(0, Math.min(8, cands.size()))) {
