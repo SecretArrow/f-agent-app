@@ -76,7 +76,7 @@ public final class Extrinsic {
     /** blake2b-256 of the raw extrinsic bytes (without the compact length prefix) — the transaction hash. */
     public static byte[] txHash(byte[] signedExtrinsic) {
         java.math.BigInteger len = new network.flop.agent.scale.ScaleReader(signedExtrinsic).compact();
-        byte[] raw = java.util.Arrays.copyOfRange(signedExtrinsic, signedExtrinsic.length - len.intValueExact(), signedExtrinsic.length);
+        byte[] raw = java.util.Arrays.copyOfRange(signedExtrinsic, signedExtrinsic.length - len.intValue(), signedExtrinsic.length);
         return Hashing.blake2b256(raw);
     }
 }

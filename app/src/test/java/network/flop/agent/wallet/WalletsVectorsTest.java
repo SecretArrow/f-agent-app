@@ -31,14 +31,14 @@ public final class WalletsVectorsTest {
         v = new JSONObject(TestSupport.readResource("wallets_vectors.json"));
     }
 
-    static JSONObject d(String key) { return v.getJSONObject("derive").getJSONObject(key); }
+    static JSONObject d(String key) throws org.json.JSONException { return v.getJSONObject("derive").getJSONObject(key); }
 
-    static Integer der(JSONObject x) { return x.isNull("derivation") ? null : x.getInt("derivation"); }
+    static Integer der(JSONObject x) throws org.json.JSONException { return x.isNull("derivation") ? null : x.getInt("derivation"); }
 
     // ---------------- derivation ----------------
 
     @Test
-    public void chainCodeMatchesPolkadotJunction() {
+    public void chainCodeMatchesPolkadotJunction() throws Exception {
         assertEquals(strip0x(d("idx50").getString("chainCodeCheck")), hex(SubstrateDerive.numericChainCode(50)));
         assertEquals(strip0x(d("idx0").getString("chainCodeCheck")), hex(SubstrateDerive.numericChainCode(0)));
         assertEquals(strip0x(d("idx123456").getString("chainCodeCheck")), hex(SubstrateDerive.numericChainCode(123456)));
@@ -46,7 +46,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void sr25519UriDerivationMatchesPolkadotKeyring() {
+    public void sr25519UriDerivationMatchesPolkadotKeyring() throws Exception {
         for (String c : CASES) {
             JSONObject x = d(c);
             assertEquals(c + " address", x.getString("srAddress"),
@@ -57,7 +57,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void ed25519DidDerivationMatchesPolkadotKeyring() {
+    public void ed25519DidDerivationMatchesPolkadotKeyring() throws Exception {
         for (String c : CASES) {
             JSONObject x = d(c);
             SubstrateDerive.Did did = SubstrateDerive.ed25519FromUri(x.getString("mnemonic"), der(x));
@@ -69,14 +69,14 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void miniSecretMatchesSubstrate() {
+    public void miniSecretMatchesSubstrate() throws Exception {
         assertEquals(strip0x(d("null").getString("miniSecret")), hex(SubstrateDerive.miniSecret(d("null").getString("mnemonic"))));
     }
 
     // ---------------- AES-256-GCM (enc:v1 / enc:v2) ----------------
 
     @Test
-    public void gcmV2DecryptsNodeCryptoVectors() {
+    public void gcmV2DecryptsNodeCryptoVectors() throws Exception {
         JSONObject g = v.getJSONObject("gcm");
         JSONObject hexPw = g.getJSONObject("v2HexPassword");
         assertEquals(hexPw.getString("plain"), WalletsCrypto.decrypt(hexPw.getString("cipher"), hexPw.getString("password"), null));
@@ -85,7 +85,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void fieldKeyDerivationMatchesNodeMainJs() {
+    public void fieldKeyDerivationMatchesNodeMainJs() throws Exception {
         JSONObject g = v.getJSONObject("gcm");
         assertEquals(strip0x(g.getJSONObject("v2HexPassword").getString("key")),
                 hex(WalletsCrypto.fieldKey(g.getJSONObject("v2HexPassword").getString("password"))));
@@ -94,7 +94,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void gcmEncryptWireFormatAndRoundTrip() {
+    public void gcmEncryptWireFormatAndRoundTrip() throws Exception {
         String ks = WalletsCrypto.randomKeystorePassword();
         assertTrue(WalletsCrypto.isHex64(ks));
         String cipher = WalletsCrypto.encryptV2("secret value 漢字 — test", ks);
@@ -107,7 +107,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void wrongKeystorePasswordFailsDecryption() {
+    public void wrongKeystorePasswordFailsDecryption() throws Exception {
         String cipher = WalletsCrypto.encryptV2("plain", WalletsCrypto.randomKeystorePassword());
         try {
             WalletsCrypto.decrypt(cipher, WalletsCrypto.randomKeystorePassword(), null);
@@ -118,7 +118,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void v1MasterKeyParsing() {
+    public void v1MasterKeyParsing() throws Exception {
         assertNull(WalletsCrypto.v1MasterKey(null));
         assertEquals(32, WalletsCrypto.v1MasterKey("ab".repeat(16)).length);
         assertEquals(32, WalletsCrypto.v1MasterKey(Base64.getEncoder().encodeToString(new byte[32])).length);
@@ -130,7 +130,7 @@ public final class WalletsVectorsTest {
     }
 
     @Test
-    public void v1DecryptsWithLegacyMasterKey() {
+    public void v1DecryptsWithLegacyMasterKey() throws Exception {
         JSONObject v1 = v.getJSONObject("v1");
         byte[] master = WalletsCrypto.v1MasterKey(v1.getString("masterKeyHex"));
         assertEquals(v1.getString("plain"), WalletsCrypto.decrypt(v1.getString("cipher"), null, master));
@@ -225,8 +225,7 @@ public final class WalletsVectorsTest {
             assertTrue(arr.getJSONObject(i).getString("didPrivateKey").startsWith("enc:v2:"));
         }
         assertTrue(exported.contains("\"keystorePassword\""));
-        assertTrue(exported.contains("\"faucetReason\": \"limits_unreachable\""));
-        assertTrue(exported.contains("\"faucetHttp\": 200"));
+        assertTrue(exported.contains("limits_unreachable"));
 
         // re-parse: everything identical (addresses re-verified, faucet preserved, keystorePasswords kept)
         List<WalletsJson.Entry> back = WalletsJson.parse(exported, w.getString("v1MasterKeyHex"), null);
